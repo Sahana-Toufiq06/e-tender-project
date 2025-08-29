@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | E-Tender System</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='admindashboard.css')}}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <img src="{{url_for('static', filename='logo1.png')}}" alt="E-Tender System" />
+            <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href='/adminindex'>Home</a></li>
+                <li><a href='/adminbids'>Bids</a></li>
+                <li><a href='/admindetail1'>Add Tender</a></li>
+                <li><a href='/adminadd_tenders'>View Tenders</a></li>
+                <li><a href = '/admin_qna'>Q&A</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <div class="main-content">
+            <h1>Admin Dashboard</h1>
+            
+            <!-- Dashboard Summary -->
+            <div class="dashboard-summary">
+                <div class="card">
+                    <h3>Total Tenders</h3>
+                    <p>{{ total_tenders }}</p>
+                </div>
+                <div class="card">
+                    <h3>Total Bids</h3>
+                    <p>{{ total_bids }}</p>
+                </div>
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p>{{ total_users }}</p>
+                </div>
+            </div>
+
+            <!-- Graph Section -->
+            <h2>Tender Status Overview</h2>
+            <div class="chart-container">
+                <canvas id="tenderChart"></canvas>
+            </div>
+
+            <!-- Tenders Table -->
+            <h2>Tender List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tender ID</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tender-list">
+                    <tr>
+                        <td>1</td>
+                        <td>Construction of Bridge</td>
+                        <td>Open</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Road Maintenance</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Airport Expansion</td>
+                        <td>Open</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Shopping Complex</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Scientific Storage Godown</td>
+                        <td>Open</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Namma Metro</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Railway Station</td>
+                        <td>Open</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Apartment Project</td>
+                        <td>Open</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="{{url_for('static', filename='logo1.1.png')}}" alt="E-Tender System">
+                <span class="title">Tender sphere</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+                    <img src="{{url_for('static', filename='icon.png')}}" alt="icons">
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-icon twitter"></a>
+                <a href="https://linkedin.com" target="_blank" class="social-icon linkedin"></a>
+                <a href="https://youtube.com" target="_blank" class="social-icon linkedin"></a>
+                <a href="https://telegram.com" target="_blank" class="social-icon linkedin"></a>
+                <a href="https://instagram.com" target="_blank" class="social-icon linkedin"></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{url_for('static', filename='admindashboard.js')}}"></script>
+</body>
+
+</html>
+

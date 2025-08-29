@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='dashboard.css')}}">
+  <!-- Include Chart.js -->
+  <script src="{{url_for('static',filename='https://cdn.jsdelivr.net/npm/chart.js')}}"></script>
+</head>
+<body style="background-color: #031531;">
+  <div class="dashboard-container">
+    <header>
+      <h2>User Dashboard</h2>
+      <nav>
+        <a href='/index'>Home</a>
+      </nav>
+    </header>
+
+    <div class="dashboard-content">
+      <div class="notifications">
+        <h3>Notifications</h3>
+        <img src="{{url_for('static',filename='notify.jpg')}}" alt="notification img">
+        <ul id="notification-list">
+          <!-- Notifications will be dynamically added here -->
+        </ul>
+      </div>
+
+      <div class="active-tenders">
+        <h3>Active Tenders</h3>
+        <img src="{{url_for('static',filename='active.png')}}" alt="active img">
+        <ul id="active-tenders-list">
+          <!-- Active tenders will be dynamically added here -->
+        </ul>
+      </div>
+
+      <div class="recent-bids">
+        <h3>Recent Bids</h3>
+        <img src="{{url_for('static',filename='bid.jpg')}}" alt="bids img">
+        <ul id="recent-bids-list">
+          <!-- Recent bids will be dynamically added here -->
+        </ul>
+      </div>
+
+      <div class="activity-log">
+        <h3>Activity Log</h3>
+        <img src="{{url_for('static',filename='log.jpg')}}" alt="log img">
+        <ul id="activity-log-list">
+          <!-- Activity log (bids submitted and tenders viewed) will be dynamically added here -->
+        </ul>
+      </div>
+
+      <!-- Pie Chart Section -->
+      <div class="graph-section">
+        <h3>Bids Submitted by Tender Category</h3>
+        <canvas id="bidPieChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{url_for('static',filename='dashboard.js')}}"></script>
+</body>
+</html>

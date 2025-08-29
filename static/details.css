@@ -1,0 +1,223 @@
+body{
+    background-color: beige;
+    
+}
+.content {
+    border: 1px solid black;
+    padding:10px;
+    margin-top:10px;
+    position:absolute;
+    justify-content: center;
+    align-items:center;
+    background-image: url(backdetailuser.jpg);
+    background-repeat: no-repeat;
+    background-size:cover;
+    color:black;
+    width:1500px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1300px;
+}
+.content img{
+    height:170px;
+    width:170px;
+    margin-left:90px;
+    justify-content: space-between;
+    padding-right:90px;
+}
+.content h1{
+    text-align: center;
+    font-weight: bold;
+    font-style: oblique;
+}
+.content h3{
+    font-style: italic;
+    font-size: 18px;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+.content p{
+    font-size: 15px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+.btn-success{
+     white-space: nowrap;
+    cursor: pointer;
+    padding: 10px 15px;
+    background-color: rgb(5, 19, 48);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    height: 50px;
+    width: 80px;
+    text-align: center;
+    margin-right: 15px; /* space between buttons */
+    margin-top: 0;
+    text-decoration: none;
+}
+.question-form {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+    width:500px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  .question-form:hover {
+    transform: translateY(-4px);
+  }
+  
+  .form-heading {
+    font-size: 24px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .question-form textarea {
+    width: 300px;
+    height: 80px;
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #f3f4f6;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    resize: none;
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .question-form textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 149, 237, 0.3);
+  }
+  
+  .submit-question-btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  .submit-question-btn:hover {
+    background: linear-gradient(135deg, #5e0fc8 0%, #1c63ea 100%);
+    transform: scale(1.05);
+  }
+  /* Alert Box Styling */
+.alert {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color:  #081537; /* Green for success */
+  color: #fff;
+  padding: 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  visibility: hidden;
+}
+
+.alert.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.alert .close-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.alert.error {
+  background-color: #dc3545; /* Red for error */
+}
+
+/* Alert animation (for smoother display) */
+@keyframes alertFadeIn {
+  from {
+    top: -100px;
+    opacity: 0;
+  }
+  to {
+    top: 20px;
+    opacity: 1;
+  }
+}
+
+.bck-btn,
+.apply-btn {
+    white-space: nowrap;
+    cursor: pointer;
+    padding: 10px 15px;
+    background-color: rgb(5, 19, 48);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    height: 50px;
+    width: 80px;
+    text-align: center;
+    margin-right: 15px; /* space between buttons */
+    margin-top: 0; /* remove top margins to align properly */
+}
+
+.details {
+    width: 90%;
+    margin: auto;
+    padding: 40px;
+    position: relative;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    background: none; /* remove direct background-image */
+    z-index: 0;
+    overflow: hidden; /* important to contain the blurred background */
+    color: rgb(14, 13, 13); /* optional for visibility */
+}
+
+.details::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('activedetailback.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(8px); /* adjust blur level */
+    z-index: -1;
+}
+
+
+#btn{
+    white-space:no-wrap;
+    cursor:pointer;
+    padding:10px 15px;
+    background-color: rgb(5, 19, 48);
+    color: white;
+    border:none;
+    border-radius: 7px;
+    margin-top:10px;
+    height:50px;
+    width:80px;
+    margin-left:250px;
+    text-align:center;
+}

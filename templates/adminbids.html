@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - View All Bids</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='adminbids.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>  
+    <header>
+        <div class="logo">
+            <img src="{{url_for('static', filename='logo1.png')}}" alt="E-Tender System" />
+            <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href='/adminindex'>Home</a></li>
+                <li><a href='/admindetail1'>Add Tender</a></li>
+                <li><a href='/adminadd_tenders'>View Tender</a></li>
+                <li><a href = '/admin_qna'>Q&A</a></li>
+                <li><a href='/admindashboard'><img src="{{url_for('static', filename='admindashicon1.jpg')}}" alt="dashboardicon"></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- <main>
+    <h1>View All Bids</h1>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Company</th>
+                    <th>Tender</th>
+                    <th>Bid Amount</th>
+                    <th>Submission Date</th>
+                    <th>Documents</th>
+                    <th>Winner</th>
+                    <th>Decision</th>
+                    <th>Verified Status</th>
+                    <th>Verified Confidence</th>
+                    <th>Keywords Found</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if combined_data %}
+                    {% for bid in combined_data %}
+                    <tr>
+                        <td>{{ bid.user_name }}</td>
+                        <td>{{ bid.company_name }}</td>
+                        <td>{{ bid.tender_title }}</td>
+                        <td>{{ bid.bid_amount }}</td>
+                        <td>{{ bid.bid_date }}</td>
+                        <td>
+                            {% if bid.upload_doc %}
+                                <a href="{{ url_for('uploaded_file', filename=bid.upload_doc) }}" download class="btn">{{ bid.upload_doc }}</a>
+                            {% else %}
+                                No document
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if bid.winner_name %}
+                                <span class="winner">Winner: {{ bid.winner_name }} <i class="fa-solid fa-crown"></i></span>
+                            {% else %}
+                                <span class="no-winner">No winner yet</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                                  <form method="POST" action="{{ url_for('update_admin_decision', bid_id=bid.bid_id) }}">
+    <select name="bid_status" onchange="toggleReason(this, {{ bid.bid_id }})"
+        style="color: {% if bid.admin_decision == 'Accepted' %}green
+                     {% elif bid.admin_decision == 'Rejected' %}red
+                     {% elif bid.admin_decision == 'Pending' %}orange
+                     {% else %}black{% endif %};
+               border-radius:7px;
+               font-size: 14px; 
+               padding: 10px 15px;">
+        <option value="Pending" {% if bid.admin_decision == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Accepted" {% if bid.admin_decision == 'Accepted' %}selected{% endif %}>Accepted</option>
+        <option value="Rejected" {% if bid.admin_decision == 'Rejected' %}selected{% endif %}>Rejected</option>
+    </select>
+
+   
+     <div id="reason-div-{{ bid.bid_id }}" style="margin-top:10px; {% if bid.admin_decision in ['Rejected', 'Accepted'] %}display:block;{% else %}display:none;{% endif %}">
+        <textarea name="decision_message" placeholder="Enter message for user">{{ bid.rejection_reason or '' }}</textarea>
+    </div>
+      {% if bid.admin_decision not in ['Accepted', 'Rejected'] %}
+        <button type="submit" style="margin-top:10px; color:white;background-color: rgb(16, 51, 67); border-radius: 8px;">Update</button>
+    {% else %}
+        <span style="color:green; font-weight:bold; display:block; margin-top:10px;">Responded</span>
+    {% endif %} -->
+    <!-- <button type="submit" style="margin-top:10px; color:white;background-color: rgb(16, 51, 67); border-radius: 8px;">Update</button> -->
+<!-- </form>
+   
+                         </td>
+
+                        <td>
+                            {% if bid.is_valid is not none %}
+                                <span class="{{ 'valid' if bid.is_valid else 'invalid' }}">
+                                    {{ 'Valid' if bid.is_valid else 'Invalid' }}
+                                </span>
+                            {% else %}
+                                Not verified
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if bid.confidence_score_verified is not none %}
+                             {{ "%.2f" | format(bid.confidence_score_verified) }}%
+                             {% else %}
+    -
+                           {% endif %}
+
+                        </td>
+                        <td>
+                            {% if bid.found_keywords %}
+                                {{ bid.found_keywords | join(', ') }}
+                            {% else %}
+                                No keywords found
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="13">No Bids Found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</main> -->
+<main>
+    <h1>View All Bids</h1>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Company</th>
+                    <th>Tender</th>
+                    <th>Bid Amount</th>
+                    <th>Submission Date</th>
+                    <th>Documents</th>
+                    <th>Winner</th>
+                    <th>Decision</th>
+                    <th>Verified Status</th>
+                    <th>Verified Confidence</th>
+                    <th>Keywords Found</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if combined_data %}
+                    {% for bid in combined_data %}
+                    <tr {% if bid.is_winner %} style="background-color:#e6ffe6; font-weight:bold;" {% endif %}>
+                        <td>{{ bid.user_name }}</td>
+                        <td>{{ bid.company_name }}</td>
+                        <td>{{ bid.tender_title }}</td>
+                        <td>{{ bid.bid_amount }}</td>
+                        <td>{{ bid.bid_date }}</td>
+                        <td>
+                            {% if bid.upload_doc %}
+                                <a href="{{ url_for('uploaded_file', filename=bid.upload_doc) }}" download class="btn">{{ bid.upload_doc }}</a>
+                            {% else %}
+                                No document
+                            {% endif %}
+                        </td>
+                        
+                           <td>
+    {% if current_time < bid.end_date %}
+        <span style="color: goldenrod; font-weight: bold;">Pending</span>
+    {% else %}
+        {% if not bid.is_winner and not bid.winner_name %}
+            <form method="POST" action="{{ url_for('set_winner', tender_id=bid.tender_id, vendor_id=bid.vendor_id) }}">
+                <button type="submit" style="background-color:rgb(42, 159, 42); color:white; margin:20px; border-radius:5px; font-style:italic;">Allot Tender</button>
+            </form>
+            <form method="POST" action="{{ url_for('reject_bid', tender_id=bid.tender_id, vendor_id=bid.vendor_id) }}">
+                <button type="submit" style="background-color:rgb(150, 22, 22); color:white; margin:20px; border-radius:5px; font-style:italic;">Sorry, Next Time</button>
+            </form>
+            <form method="POST" action="{{ url_for('pending_bid', tender_id=bid.tender_id, vendor_id=bid.vendor_id) }}">
+                <button type="submit" style="background-color:rgb(126, 86, 12); color:white; margin:20px; border-radius:5px; font-style:italic;">Pending</button>
+            </form>
+        {% elif bid.is_winner %}
+            <span style="color:green; font-weight:bold;">Winner 🏆</span>
+        {% else %}
+            <span style="color:red; font-weight:bold;">Sorry, Next Time</span>
+        {% endif %}
+    {% endif %}
+</td>
+
+                        
+                        <td>
+                            <form method="POST" action="{{ url_for('update_admin_decision', bid_id=bid.bid_id) }}">
+                                <select name="bid_status" onchange="toggleReason(this, {{ bid.bid_id }})"
+                                    style="color: {% if bid.admin_decision == 'Accepted' %}green
+                                                 {% elif bid.admin_decision == 'Rejected' %}red
+                                                 {% elif bid.admin_decision == 'Pending' %}orange
+                                                 {% else %}black{% endif %};
+                                           border-radius:7px;
+                                           font-size: 14px; 
+                                           padding: 10px 15px;">
+                                    <option value="Pending" {% if bid.admin_decision == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="Accepted" {% if bid.admin_decision == 'Accepted' %}selected{% endif %}>Accepted</option>
+                                    <option value="Rejected" {% if bid.admin_decision == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+
+                                <div id="reason-div-{{ bid.bid_id }}" style="margin-top:10px; {% if bid.admin_decision in ['Rejected', 'Accepted'] %}display:block;{% else %}display:none;{% endif %}">
+                                    <textarea name="decision_message" placeholder="Enter message for user">{{ bid.rejection_reason or '' }}</textarea>
+                                </div>
+                                {% if bid.admin_decision not in ['Accepted', 'Rejected'] %}
+                                    <button type="submit" style="margin-top:10px; color:white;background-color: rgb(16, 51, 67); border-radius: 8px;">Update</button>
+                                {% else %}
+                                    <span style="color:green; font-weight:bold; display:block; margin-top:10px;">Responded</span>
+                                {% endif %}
+                            </form>
+                        </td>
+                        <td>
+                            {% if bid.is_valid is not none %}
+                                <span class="{{ 'valid' if bid.is_valid else 'invalid' }}">
+                                    {{ 'Valid' if bid.is_valid else 'Invalid' }}
+                                </span>
+                            {% else %}
+                                Not verified
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if bid.confidence_score_verified is not none %}
+                                {{ "%.2f" | format(bid.confidence_score_verified) }}%
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if bid.found_keywords %}
+                                {{ bid.found_keywords | join(', ') }}
+                            {% else %}
+                                No keywords found
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="13">No Bids Found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+
+     
+    
+
+    <!-- footer code -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="{{url_for('static', filename='logo1.1.png')}}" alt="E-Tender System">
+                <span class="title">Tender sphere</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+                    <img src="{{url_for('static', filename='icon.png')}}" alt="Facebook">
+                </a>
+                <!-- Other social icons here -->
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+    </footer>
+       <script>
+function toggleReason(select, bid_id) {
+    const selectedValue = select.value;
+    const reasonDiv = document.getElementById("reason-div-" + bid_id);
+    if (selectedValue === "Accepted" || selectedValue === "Rejected") {
+        reasonDiv.style.display = "block";
+        reasonDiv.querySelector('textarea').disabled = false;
+    } else {
+        reasonDiv.style.display = "none";
+        reasonDiv.querySelector('textarea').disabled = true;
+    }
+}
+</script>
+    <script src="{{url_for('static', filename='adminbids.js')}}"></script>
+</body>
+</html>

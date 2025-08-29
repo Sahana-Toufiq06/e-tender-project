@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>detail</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='details.css')}}">
+</head>
+<body>
+  <div class="content">
+    <div class="details">
+      {% for x in col %}
+        <h1>{{ x[1] }}</h1> <!-- Title -->
+
+        {% for img in [x[8], x[9], x[10]] %}
+          {% if img %}
+            <img src="{{ url_for('static', filename='uploads/' ~ img) }}" width="300">
+          {% endif %}
+        {% endfor %}
+
+        <h3>Description</h3>
+        <p>{{ x[2] }}</p>
+
+        <h3>End Date</h3>
+        <p>{{ x[3] }}</p>
+
+        <h3>Amount</h3>
+        <p>{{ x[4] }}</p>
+
+        <h3>Total Sqft</h3>
+        <p>{{ x[11] }}</p>
+
+        <h3>Status</h3>
+        <p>{{ x[5] }}</p>
+        
+        <h3>Location</h3>
+        <p>{{ x[12] }}</p>
+
+  
+        {% for tender in col %}
+             <a href="{{ url_for('download_pdf', tender_id=tender[0]) }}" class="btn-success">Download Tender PDF</a>
+      {% endfor %}
+
+        <!-- Ask a Question -->
+        <h3 class="form-heading">Ask a Question</h3>
+        <form method="POST" action="{{ url_for('ask_question') }}" class="question-form">
+          <input type="hidden" name="tender_id" value="{{ x[0] }}">
+          <input type="hidden" name="user_id" value="{{ user_id }}">
+          <textarea name="question" required placeholder="Type your question here..."></textarea><br>
+          <button type="submit" class="submit-question-btn">Submit Question</button>
+        </form>
+        
+
+        <br>
+        <div class="navigation-buttons">
+          <button class="bck-btn" style=margin-top:20px; onclick="history.back()">Go Back</button>
+          <button class="apply-btn" onclick="redirectToanotherpage({{ x[0] }})">Apply</button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="alert show">
+      {% for category, message in messages %}
+        <span>{{ message }}</span>
+      {% endfor %}
+      <button class="close-btn" onclick="closeAlert()">×</button>
+    </div>
+  {% endif %}
+{% endwith %}
+
+<script>
+  // Function to close the alert
+  function closeAlert() {
+    document.querySelector('.alert').classList.remove('show');
+  }
+
+  // Automatically hide alert after 5 seconds
+  setTimeout(function() {
+    closeAlert();
+  }, 5000);
+</script>
+<script src="{{url_for('static',filename='details.js')}}"></script>
+</body>
+</html>

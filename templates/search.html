@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>search and filter</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='search.css')}}">
+</head>
+<body>
+    <a href='/index' class="home-button">🏠Home</a>
+
+<h2><i>Tender Sphere search</i></h2>
+
+<!-- Search Form -->
+<form id="searchForm">
+    <label for="keywords">Keywords:</label>
+    <input type="text" id="keywords" placeholder="Search by keywords"><br><br>
+
+    <label for="category">Category:</label>
+    <select id="category">
+        <option value="">All Categories</option>
+        <option value="Construction">Construction</option>
+        <option value="IT">IT</option>
+        <option value="Maintainence">Maintainence</option>
+        <option value="Expansion">Expansion</option>
+    </select><br><br>
+
+    <label for="location">Location:</label>
+    <input type="text" id="location" placeholder="Enter location"><br><br>
+
+    <label for="deadline">Deadline (before):</label>
+    <input type="date" id="deadline"><br><br>
+
+    <button type="button" onclick="filterTenders()">Search</button>
+</form>
+
+<!-- Results Table -->
+<div id="searchResults">
+    <h3>Search Results:</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Deadline</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody id="tenderTableBody">
+            <!-- Tender data will be displayed here -->
+        </tbody>
+    </table>
+</div>
+
+<script src="{{url_for('static',filename='search.js')}}"></script>  <!-- External JavaScript -->
+</body>
+</html>

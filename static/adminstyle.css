@@ -1,0 +1,303 @@
+header {
+   font-family: 'Playfair Display', serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Adjust this value based on your preference */
+    background-color:#1F2937;/* Header background color */
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000; /* Ensures it's on top of other content */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Optional: adds shadow for better visibility */
+  }
+  header .logo img {
+    border-radius:30px;
+    height: 50px; /* Adjust logo size */
+  }
+.logo{
+  display:flex;
+  align-items:center;
+}
+.logo .title{
+   padding-left: 2px;
+}
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+  
+  nav ul li {
+    margin-right: 50px;
+  }
+  
+  nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease;
+  }
+  
+  nav ul li a:hover {
+    background-color: #F97316;
+    border-radius: 5px;
+  }
+  nav ul li img{
+     height:40px;
+     width:40px;
+     border-radius: 3px;
+  }
+   nav ul li img:hover{
+     background-color: #F97316;
+     border-radius: 5px;
+   }
+  .user-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .user-info .username {
+    margin-right: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  
+  .profile-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  
+  .profile-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /*header close*/
+  .background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;       /* Ensures it takes the full width */
+    height: 100vh;     /* Ensures it covers the full viewport height */
+    object-fit: cover; /* Ensures the video doesn't stretch, but covers the entire screen */
+    z-index: -1;       /* Keeps the video behind all content */
+    opacity: 0.8;      /* Optional: Adds a smooth overlay effect */
+  }
+  
+  /* Optional: Add padding/margin to other content if you want a space above/below */
+  .content-padding {
+    position: relative;
+    z-index: 1; /* Brings other content in front of the video */
+  }
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+  }
+  
+  .animated-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+    100% { transform: translate(-50%, -50%) translateY(0); }
+  }
+  
+  /* Floating particles for extra sauce */
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #c9ebee;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: drift 10s linear infinite;
+  }
+  
+  .particle:nth-child(1) {
+    top: 80%;
+    left: 20%;
+    animation-delay: 0s;
+  }
+  
+  .particle:nth-child(2) {
+    top: 90%;
+    left: 50%;
+    animation-delay: 2s;
+  }
+  
+  .particle:nth-child(3) {
+    top: 85%;
+    left: 70%;
+    animation-delay: 4s;
+  }
+  .particle:nth-child(4) {
+    top: 40%;
+    left: 90%;
+    animation-delay:6s;
+  }
+  .particle:nth-child(5) {
+    top: 95%;
+    left: 76%;
+    animation-delay: 4s;
+  }
+  .particle:nth-child(6) {
+    top: 25%;
+    left: 50%;
+    animation-delay: 3s;
+  }
+  
+  @keyframes drift {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-100vh) scale(1.2);
+      opacity: 0;
+    }
+  }
+  
+  .welcome-text {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    font-size: 2.5rem;
+    z-index: 3;
+    animation: fadeInUp 2s ease-out;
+  }
+  
+  .welcome-text span {
+    display: block;
+    opacity: 0;
+    animation: fadeSlide 1.2s ease-out forwards;
+  }
+  
+  .welcome-text .highlight {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #0b203a;
+    animation-delay: 1s;
+  }
+  
+  @keyframes fadeSlide {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+
+
+
+
+   /* Footer Styles */
+footer {
+    background-color: #1F2937;
+    color: white;
+    margin-top: 700px;
+    padding: 30px 0;
+    font-size: 14px;
+    height: 60px;
+  }
+  
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .footer-logo{
+     display:flex;
+     align-items:center;
+  }
+  .footer-logo img {
+    height: 40px;
+    border-radius:30px;
+  }
+  
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+  }
+  
+  .footer-links ul li {
+    margin-bottom: 10px;
+  }
+  
+  .footer-links ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+    margin-right:20px;
+
+  }
+  
+  .footer-links ul li a:hover {
+    color:#F97316;
+  }
+  
+  .footer-social {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .footer-social a {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .footer-social img {
+    width: 140px;
+    height: 30px;
+    object-fit: cover;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #bdc3c7;
+  }
+  

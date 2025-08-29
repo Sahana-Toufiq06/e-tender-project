@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Sphere</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='dashboard.css')}}">
+    <style>
+        .toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #333;
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  font-size: 16px;
+}
+
+    </style>
+</head>
+<body>
+    <p style="color: red;">Toast flag: {{ show_toast }}</p>
+
+    <!-- Header start -->
+    <header>
+        <div class="logo">
+            <img src="{{url_for('static',filename='logo1.png')}}" alt="E-Tender System" />
+            <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href='/active-tenders'>Active Tenders</a></li>
+                <li><a href='/mybids'>My Bids</a></li>
+                <li><a href='/notifications'>Notifications</a></li>
+                <li><a href='/contactus'>Contact us</a></li>
+                <li><a href='/search'>Search</a></li>
+                <li><a href="/dashboard"><img src="{{url_for('static',filename='dashboardicon1.png')}}"></a></li>
+            </ul>
+        </nav>
+        <div class="user-info">
+            <span class="username">{{ session['username'] }}</span>
+            <div class="profile-dropdown">
+                <a href="#" class="profile-icon">
+                    <img src="{{ url_for('static', filename='profileimage11.jpg') }}" alt="Profile">
+                </a>
+                <div class="dropdown-content">
+                    <!-- <a href="{{ url_for('userprofile') }}">Edit Profile</a> -->
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Header end -->
+
+    <main>
+        <video class="background-video" autoplay loop muted id="bg-video">
+            <source src="{{ url_for('static', filename='backgroundvideo.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>"Where Opportunities Meet Efficiency."</h1>
+            <p class="slide-in">"Tender Sphere is a seamless platform that connects businesses with the best tender opportunities."</p>
+        </div>
+    </main>
+
+    <!-- Footer start -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="{{url_for('static',filename='logo1.1.png')}}" alt="E-Tender System">
+                <span class="title">Tender sphere</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href='/aboutus'>About Us</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+                    <img src ="{{url_for('static',filename='icon.png')}}" alt="icons">
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-icon twitter"></a>
+                <a href="https://linkedin.com" target="_blank" class="social-icon linkedin"></a>
+                <a href="https://youtube.com" target="_blank" class="social-icon linkedin"></a>
+                <a href="https://telegram.com" target="_blank" class="social-icon linkedin"></a>
+                <a href="https://instagram.com" target="_blank" class="social-icon linkedin"></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Footer end -->
+    {% if show_toast %}
+    <audio id="buzzer" src="{{ url_for('static', filename='buzzer.mp3') }}" preload="auto"></audio>
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            const audio = document.getElementById("buzzer");
+            if (audio) {
+                audio.play().catch(function(e){
+                    console.warn("Autoplay failed:", e);
+                });
+            }
+
+            const toast = document.createElement("div");
+            toast.textContent = "🔔 You have a new notification!";
+            toast.className = "toast";
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        });
+    </script>
+    {% endif %}
+
+    
+</body>
+</html>

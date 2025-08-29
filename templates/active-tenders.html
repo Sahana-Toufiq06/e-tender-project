@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Cards</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='active-tender.css')}}">
+</head>
+<body>
+    <header>
+         <div class="logo">
+          <img src="{{url_for('static',filename='logo1.png')}}" alt="E-Tender System" />
+          <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href='/index'>Home</a></li>
+            <li><a href='/mybids'>My Bids</a></li>
+            <li><a href='/notifications'>Notifications</a></li>
+            <li><a href='/contactus'>Contact us</a></li>
+            <li><a href='/search'>Search</a></li>
+            <li><a href='/dashboard'><img src="{{url_for('static',filename='dashboardicon1.png')}}"></a></li>
+          </ul>
+        </nav>
+        <div class="user-info">
+          <span class="username">{{ session['username'] }}</span>
+          <div class="profile-dropdown">
+            <a href="#" class="profile-icon">
+                    <img src="{{ url_for('static', filename='profileimage11.jpg') }}" alt="Profile">
+                </a>
+              <div class="dropdown-content">
+                <a href="{{ url_for('userprofile') }}">Edit Profile</a>
+                <!-- Link to edit profile page -->
+                  <a href="{{ url_for('logout') }}">Logout</a> <!-- Link to logout -->
+              </div>
+          </div>
+      </div>
+      </header>
+<main>
+  <div class="content-padding">
+    <div class="container">
+      <div class="card-container">
+        {% for x in val %}
+          <div class="card">
+            <div class="card-content">
+              <h3>{{ x[1] }}</h3> <!-- Title -->
+              <p class="status {{ 'open' if x[5]|lower == 'open' else 'closed' }}">
+                 {% if x[5]|lower == 'open' %}
+                    ✅ {{ x[5] }}
+                 {% else %}
+                    ❌ {{ x[5] }}
+                 {% endif %}
+              </p>
+              <button class="view-btn" onclick="openDetails({{ x[0] }})">View Details</button>
+            </div>
+          </div>
+        {% else %}
+          <div class="no-data-card">
+            <p>No Data Found</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</main>
+
+        <!-- Add more tender cards here -->
+    </div>
+    <footer>
+        <div class="footer-container">
+          <div class="footer-logo">
+            <img src="{{url_for('static',filename='logo1.1.png')}}" alt="E-Tender System">
+            <span class="title">Tender sphere</span>
+          </div>
+          <div class="footer-links">
+            <ul>
+              <li><a href='/aboutus'>About Us</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="support.html">Support</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+              <img src = "{{ url_for('static',filename='icon.png')}}" alt="icons">
+              <a href="https://twitter.com" target="_blank" class="social-icon twitter"></a>
+              <a href="https://linkedin.com" target="_blank" class="social-icon linkedin"></a>
+              <a href="https://youtube.com" target="_blank" class="social-icon linkedin"></a>
+              <a href="https://telegram.com" target="_blank" class="social-icon linkedin"></a>
+              <a href="https://instagram.com" target="_blank" class="social-icon linkedin"></a>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+      </footer>
+      <script src="{{url_for('static',filename='details.js')}}"></script>
+</body>
+</html>

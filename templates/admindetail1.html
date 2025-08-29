@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Detail</title>
+  <link rel="stylesheet" href="{{url_for('static', filename='admindetail1.css')}}">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+      <div class="logo">
+        <img src="{{url_for('static', filename='logo1.png')}}" alt="E-Tender System" />
+        <span class="title">Tender sphere</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href='/adminindex'>Home</a></li>
+          <li><a href='/adminbids'>Bids</a></li>
+          <li><a href='/adminadd_tenders'>View Tenders</a></li>
+          <li><a href = '/admin_qna'>Q&A</a></li>
+          <li><a href='/admindashboard'><img src="{{url_for('static', filename='admindashicon1.jpg')}}" alt="dashboardicon"></a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="blob-container">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
+    <!-- Back arrow -->
+    <a href='/adminindex' class="back-arrow" onclick="goBack()"> ← </a>
+
+    <main>
+        {% if message %}
+        <script type="text/javascript">
+        alert("{{ message }}");
+    </script>
+    {% endif %}
+            
+  
+      
+
+        <!-- Form for Adding/Editing Tender -->
+        <form method="POST" class="form-container" enctype="multipart/form-data">
+            <div class="form-header">
+                <h1>{{ 'Edit Tender' if tender else 'Add Tender' }}</h1>
+            </div>
+
+            <div class="section">
+                <label for="title">Title</label>
+                <input type="text" name="title" id="title" value="{{ tender[1] if tender else '' }}" required>
+            </div>
+
+            {% if tender %}
+                {% if tender[8] %}
+                    <div class="section">
+                        <label>Current Image 1</label><br>
+                        <img src="{{ url_for('static', filename='uploads/' ~ tender[8]) }}" alt="Tender Image 1" width="150">
+                    </div>
+                {% endif %}
+                
+                {% if tender[9] %}
+                    <div class="section">
+                        <label>Current Image 2</label><br>
+                        <img src="{{ url_for('static', filename='uploads/' ~ tender[9]) }}" alt="Tender Image 2" width="150">
+                    </div>
+                {% endif %}
+                
+                {% if tender[10] %}
+                    <div class="section">
+                        <label>Current Image 3</label><br>
+                        <img src="{{ url_for('static', filename='uploads/' ~ tender[10]) }}" alt="Tender Image 3" width="150">
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <div class="section">
+                <label for="image1">Upload Image 1</label>
+                <input type="file" name="image1" id="image1" accept="image/*">
+            </div>
+            <div class="section">
+                <label for="image2">Upload Image 2</label>
+                <input type="file" name="image2" id="image2" accept="image/*">
+            </div>
+            <div class="section">
+                <label for="image3">Upload Image 3</label>
+                <input type="file" name="image3" id="image3" accept="image/*">
+            </div>
+
+            <div class="section">
+                <label for="description">Description</label>
+                <input type="text" name="description" id="description" value="{{ tender[2] if tender else '' }}" required>
+            </div>
+
+            <div class="section">
+                <label for="enddate">End Date</label>
+                <input type="text" name="enddate" id="enddate" value="{{ tender[3] if tender else '' }}" required>
+            </div>
+
+            <div class="section">
+                <label for="amount">Amount</label>
+                <input type="text" name="amount" id="amount" value="{{ tender[4] if tender else '' }}" required>
+            </div>
+            
+            <div class="section">
+              <label for="Sqft">Total Sqft</label>
+              <input type="text" name="Sqft" id="Sqft" value="{{ tender[11] if tender else '' }}" required>
+            </div>
+
+            <div class="section">
+               <label for="location">Location</label>
+               <input type="text" name="location" id="location" value="{{ tender[12] if tender else '' }}" required>
+            </div>
+            
+            <div class="section">
+              <label for="qualification">Qualification</label>
+              <input type="text" name="qualification" id="qualification" value="{{ tender[13] if tender else '' }}">
+            </div>
+
+          <div class="section">
+             <label for="additional_info">Additional Info</label>
+            <input type="text" name="additional_info" id="additional_info" value="{{ tender[14] if tender else '' }}">
+           </div>
+
+             <div class="section">
+             <label for="bid_history">Bid History</label>
+               <input type="text" name="bid_history" id="bid_history" value="{{ tender[15] if tender else '' }}">
+           </div>
+
+         <div class="section">
+            <label for="long_description">Long Description</label>
+            <input type="text" name="long_description" id="long_description" value="{{ tender[16] if tender else '' }}">
+        </div>
+
+
+            <!-- <div class="section">
+                <label for="deadline">Deadline</label>
+                <input type="text" name="deadline" id="deadline" value="{{ tender[7] if tender else '' }}" required>
+            </div> -->
+
+            {% if tender %}
+                <input type="hidden" name="id" value="{{ tender[0] }}">
+            {% endif %}
+
+            <input type="submit" value="{{ 'Update' if tender else 'Submit' }}">
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="{{url_for ('static', filename='logo1.1.png') }}" alt="E-Tender System">
+                <span class="title">Tender sphere</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{url_for('static', filename='admindetail1.js')}}"></script>
+</body>
+</html>

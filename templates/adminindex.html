@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Sphere admin</title>
+    <link rel ="stylesheet" href="{{url_for('static', filename='adminstyle.css')}}">
+ 
+</head>
+<body>
+    <!--header start-->
+    <header>
+
+        <div class="logo">
+          <img src="{{url_for('static', filename='logo1.png')}}" alt="E-Tender System" />
+          <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href='/admindetail1'>Add Tender</a></li>
+            <li><a href='/adminbids'>Bids</a></li>
+            <li><a href='/adminadd_tenders'>View Tenders</a></li>
+            <li><a href = '/admin_qna'>Q&A</a></li>
+            <li><a href='/admindashboard'><img src="{{url_for('static', filename='admindashicon1.jpg')}}" alt="dashboardicon"></a></li>
+            <li><a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </li>  
+          </ul>
+        </nav>
+      </header>
+      <!--header end-->
+      <main>
+        <video class="background-video" autoplay loop muted playsinline id="bg-video" width="600">
+          <source src="{{ url_for('static', filename='adminbackgroundvc.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="welcome-text">
+          <span>Welcome to</span>
+          <span class="highlight">Tender Sphere</span>
+        </div>
+        
+
+        <div class="particles">
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+        </div>
+      
+      </main>
+       
+      <!--footer start-->
+      <footer>
+        <div class="footer-container">
+          <div class="footer-logo">
+            <img src= "{{url_for('static', filename='logo1.1.png')}}" alt="E-Tender System">
+            <span class="title">Tender sphere</span>
+          </div>
+          <div class="footer-links">
+            <ul>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="support.html">Support</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+              <img src = "{{url_for('static', filename='icon.png')}}"alt="icons">
+              <a href="https://twitter.com" target="_blank" class="social-icon twitter"></a>
+              <a href="https://linkedin.com" target="_blank" class="social-icon linkedin"></a>
+              <a href="https://youtube.com" target="_blank" class="social-icon linkedin"></a>
+              <a href="https://telegram.com" target="_blank" class="social-icon linkedin"></a>
+              <a href="https://instagram.com" target="_blank" class="social-icon linkedin"></a>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+      </footer>
+      
+      <!--footer end-->
+</body>
+</html>

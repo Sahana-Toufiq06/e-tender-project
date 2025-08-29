@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Bid Submission Form</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='my-bids.css')}}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{{url_for('static',filename='logo1.png')}}" alt="E-Tender System" />
+            <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href='/index'>Home</a></li>
+                <li><a href='/active-tenders'>Active Tenders</a></li>
+                <li><a href='/notifications'>Notifications</a></li>
+                <li><a href='/contactus'>Contact us</a></li>
+                <li><a href='/search'>Search</a></li>
+                <li><a href='/dashboard'><img src="{{url_for('static',filename='dashboardicon1.png')}}"></a></li>
+            </ul>
+        </nav>
+        <div class="user-info">
+            <span class="username">{{ session['username'] }}</span>
+            <div class="profile-dropdown">
+                <a href="#" class="profile-icon">
+                    <img src="{{ url_for('static', filename='profileimage11.jpg') }}" alt="Profile">
+                </a>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('userprofile') }}">Edit Profile</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div style="text-align: center;">
+    <h1 style="font-size:20px; background-color: black;color:aliceblue;display: inline-block; border-radius: 3px;">Bidding on Tender: {{ tender_title }}</h1>
+    </div>
+    <!-- Display Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <script>
+        {% for category, message in messages %}
+            alert("{{ message }}");
+        {% endfor %}
+    </script>
+    {% endif %}
+    {% endwith %}
+
+    <div class="container">
+        <h1>Tender Bid Submission Form</h1>
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-section">
+                <h2>Information</h2>
+                <input type="hidden"  name="tender_id" value="{{ tender_id }}" >
+                <label for="Amount">Amount:</label>
+                <input type="text" id="amount" name="amount" required>
+                <label for="timeline">Time Duration:</label>
+                <input type="text" id="timeline" name="timeline" required>
+                <label for="uploadfile">Engineering:</label>
+                <input type="text" id="engineering" name="engineering" required>
+                <label for="uploadfile">Upload Document (Image/PDF):</label>
+                <p>PAN card , Company Regisration Certificate etc..</p>
+                <input type="file" id="uploadfile" name="uploadfile" required>
+                <label for="uploadfile">Your Preference:</label>
+                <input type="text" id="Preference" name="Preference" required>
+            </div>
+            <input type="submit" value="Submit" class="submit-btn">
+        </form>
+    </div>
+
+   
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="{{url_for('static',filename='logo1.1.png')}}" alt="E-Tender System">
+                <span class="title">Tender sphere</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href='/aboutus'>About Us</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+                    <img src="{{url_for('static',filename='icon.png')}}" alt="icons">
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="{{url_for('static',filename='my-bids.js')}}"></script>
+</body>
+</html>

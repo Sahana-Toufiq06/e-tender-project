@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Sphere admin</title>
+    <link rel ="stylesheet" href="{{url_for('static', filename='adminstyle.css')}}">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f8f8f8; }
+        h1{margin-top:110px;}
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #F97316; color: white; }
+        textarea { width: 100%; height: 60px; }
+        input[type=submit] { padding: 8px 12px; background: #28a745; color: white; border: none; cursor: pointer; }
+      </style>
+    
+</head>
+<body>
+    <!--header start-->
+    <header>
+
+        <div class="logo">
+          <img src="{{url_for('static', filename='logo1.png')}}" alt="E-Tender System" />
+          <span class="title">Tender sphere</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href='/adminindex'>Home</a></li>
+            <li><a href='/admindetail1'>Add Tender</a></li>
+            <li><a href='/adminbids'>Bids</a></li>
+            <li><a href='/adminadd_tenders'>View Tenders</a></li>
+            <li><a href='/admindashboard'><img src="{{url_for('static', filename='admindashicon1.jpg')}}" alt="dashboardicon"></a></li>
+            </li>  
+          </ul>
+        </nav>
+      </header>
+
+
+
+      <body>
+        <h1>Questions Asked by Users</h1>
+      
+        <table>
+          <tr>
+            <th>ID</th>
+            <th>Tender Title</th>
+            <th>User ID</th>
+            <th>Question</th>
+            <th>Answer</th>
+            <th>Action</th>
+          </tr>
+          {% for row in qna %}
+          <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{% if row[5] %}{{ row[5] }}{% else %}<i>No answer yet</i>{% endif %}</td>
+            <td>
+              {% if not row[5] %}
+              <form action="{{ url_for('answer_question') }}" method="POST">
+                <input type="hidden" name="question_id" value="{{ row[0] }}">
+                <textarea name="answer" required></textarea>
+                <input type="submit" value="Submit Answer">
+              </form>
+              {% else %}
+              <b>Answered</b>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+
+
+
+
+
+<footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src= "{{url_for('static', filename='logo1.1.png')}}" alt="E-Tender System">
+        <span class="title">Tender sphere</span>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="terms.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+          <img src = "{{url_for('static', filename='icon.png')}}"alt="icons">
+          <a href="https://twitter.com" target="_blank" class="social-icon twitter"></a>
+          <a href="https://linkedin.com" target="_blank" class="social-icon linkedin"></a>
+          <a href="https://youtube.com" target="_blank" class="social-icon linkedin"></a>
+          <a href="https://telegram.com" target="_blank" class="social-icon linkedin"></a>
+          <a href="https://instagram.com" target="_blank" class="social-icon linkedin"></a>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 E-Tender System. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <!--footer end-->
+</body>
+</html>
